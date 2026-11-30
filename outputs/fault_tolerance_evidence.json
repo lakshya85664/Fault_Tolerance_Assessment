@@ -1,0 +1,722 @@
+[
+    {
+        "scenario": "SCENARIO 1 - PRIMARY SUCCESS",
+        "result": {
+            "task_id": "DEMO-01",
+            "status": "success",
+            "result": 20,
+            "agent": "primary",
+            "validation": {
+                "valid": true,
+                "reason": "accepted"
+            }
+        },
+        "events": [
+            {
+                "event": "delegation",
+                "task_id": "DEMO-01",
+                "from_agent": "coordinator",
+                "to_agent": "primary",
+                "value": 10
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-01",
+                "sender": "coordinator",
+                "receiver": "primary",
+                "status": "delegated",
+                "attempt": 1,
+                "payload": {
+                    "value": 10
+                }
+            },
+            {
+                "event": "primary_success",
+                "task_id": "DEMO-01",
+                "attempt": 1
+            },
+            {
+                "event": "validation",
+                "task_id": "DEMO-01",
+                "agent": "primary",
+                "valid": true,
+                "reason": "accepted"
+            },
+            {
+                "event": "completed",
+                "task_id": "DEMO-01",
+                "status": "success",
+                "agent": "primary"
+            }
+        ],
+        "messages": [
+            {
+                "task_id": "DEMO-01",
+                "sender": "coordinator",
+                "receiver": "primary",
+                "status": "delegated",
+                "attempt": 1,
+                "payload": {
+                    "value": 10
+                }
+            }
+        ]
+    },
+    {
+        "scenario": "SCENARIO 2 - TRANSIENT PRIMARY FAILURE",
+        "result": {
+            "task_id": "DEMO-02",
+            "status": "success",
+            "result": 30,
+            "agent": "primary",
+            "validation": {
+                "valid": true,
+                "reason": "accepted"
+            }
+        },
+        "events": [
+            {
+                "event": "delegation",
+                "task_id": "DEMO-02",
+                "from_agent": "coordinator",
+                "to_agent": "primary",
+                "value": 15
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-02",
+                "sender": "coordinator",
+                "receiver": "primary",
+                "status": "delegated",
+                "attempt": 1,
+                "payload": {
+                    "value": 15
+                }
+            },
+            {
+                "event": "primary_failure",
+                "task_id": "DEMO-02",
+                "attempt": 1,
+                "error": "Simulated primary-agent fault on attempt 1"
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-02",
+                "sender": "primary",
+                "receiver": "coordinator",
+                "status": "failed",
+                "attempt": 1,
+                "payload": {
+                    "error": "Simulated primary-agent fault on attempt 1"
+                }
+            },
+            {
+                "event": "retry",
+                "task_id": "DEMO-02",
+                "next_attempt": 2
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-02",
+                "sender": "coordinator",
+                "receiver": "primary",
+                "status": "delegated",
+                "attempt": 2,
+                "payload": {
+                    "value": 15
+                }
+            },
+            {
+                "event": "primary_success",
+                "task_id": "DEMO-02",
+                "attempt": 2
+            },
+            {
+                "event": "validation",
+                "task_id": "DEMO-02",
+                "agent": "primary",
+                "valid": true,
+                "reason": "accepted"
+            },
+            {
+                "event": "completed",
+                "task_id": "DEMO-02",
+                "status": "success",
+                "agent": "primary"
+            }
+        ],
+        "messages": [
+            {
+                "task_id": "DEMO-02",
+                "sender": "coordinator",
+                "receiver": "primary",
+                "status": "delegated",
+                "attempt": 1,
+                "payload": {
+                    "value": 15
+                }
+            },
+            {
+                "task_id": "DEMO-02",
+                "sender": "primary",
+                "receiver": "coordinator",
+                "status": "failed",
+                "attempt": 1,
+                "payload": {
+                    "error": "Simulated primary-agent fault on attempt 1"
+                }
+            },
+            {
+                "task_id": "DEMO-02",
+                "sender": "coordinator",
+                "receiver": "primary",
+                "status": "delegated",
+                "attempt": 2,
+                "payload": {
+                    "value": 15
+                }
+            }
+        ]
+    },
+    {
+        "scenario": "SCENARIO 3 - BACKUP RECOVERY",
+        "result": {
+            "task_id": "DEMO-03",
+            "status": "recovered_success",
+            "result": 40,
+            "agent": "backup",
+            "validation": {
+                "valid": true,
+                "reason": "accepted"
+            }
+        },
+        "events": [
+            {
+                "event": "delegation",
+                "task_id": "DEMO-03",
+                "from_agent": "coordinator",
+                "to_agent": "primary",
+                "value": 20
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-03",
+                "sender": "coordinator",
+                "receiver": "primary",
+                "status": "delegated",
+                "attempt": 1,
+                "payload": {
+                    "value": 20
+                }
+            },
+            {
+                "event": "primary_failure",
+                "task_id": "DEMO-03",
+                "attempt": 1,
+                "error": "Simulated primary-agent fault on attempt 1"
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-03",
+                "sender": "primary",
+                "receiver": "coordinator",
+                "status": "failed",
+                "attempt": 1,
+                "payload": {
+                    "error": "Simulated primary-agent fault on attempt 1"
+                }
+            },
+            {
+                "event": "retry",
+                "task_id": "DEMO-03",
+                "next_attempt": 2
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-03",
+                "sender": "coordinator",
+                "receiver": "primary",
+                "status": "delegated",
+                "attempt": 2,
+                "payload": {
+                    "value": 20
+                }
+            },
+            {
+                "event": "primary_failure",
+                "task_id": "DEMO-03",
+                "attempt": 2,
+                "error": "Simulated primary-agent fault on attempt 2"
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-03",
+                "sender": "primary",
+                "receiver": "coordinator",
+                "status": "failed",
+                "attempt": 2,
+                "payload": {
+                    "error": "Simulated primary-agent fault on attempt 2"
+                }
+            },
+            {
+                "event": "handoff",
+                "task_id": "DEMO-03",
+                "from_agent": "primary",
+                "to_agent": "backup",
+                "preserved_context": {
+                    "task_id": "DEMO-03",
+                    "value": 20
+                }
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-03",
+                "sender": "coordinator",
+                "receiver": "backup",
+                "status": "delegated",
+                "attempt": 1,
+                "payload": {
+                    "task_id": "DEMO-03",
+                    "value": 20
+                }
+            },
+            {
+                "event": "backup_success",
+                "task_id": "DEMO-03"
+            },
+            {
+                "event": "validation",
+                "task_id": "DEMO-03",
+                "agent": "backup",
+                "valid": true,
+                "reason": "accepted"
+            },
+            {
+                "event": "completed",
+                "task_id": "DEMO-03",
+                "status": "recovered_success",
+                "agent": "backup"
+            }
+        ],
+        "messages": [
+            {
+                "task_id": "DEMO-03",
+                "sender": "coordinator",
+                "receiver": "primary",
+                "status": "delegated",
+                "attempt": 1,
+                "payload": {
+                    "value": 20
+                }
+            },
+            {
+                "task_id": "DEMO-03",
+                "sender": "primary",
+                "receiver": "coordinator",
+                "status": "failed",
+                "attempt": 1,
+                "payload": {
+                    "error": "Simulated primary-agent fault on attempt 1"
+                }
+            },
+            {
+                "task_id": "DEMO-03",
+                "sender": "coordinator",
+                "receiver": "primary",
+                "status": "delegated",
+                "attempt": 2,
+                "payload": {
+                    "value": 20
+                }
+            },
+            {
+                "task_id": "DEMO-03",
+                "sender": "primary",
+                "receiver": "coordinator",
+                "status": "failed",
+                "attempt": 2,
+                "payload": {
+                    "error": "Simulated primary-agent fault on attempt 2"
+                }
+            },
+            {
+                "task_id": "DEMO-03",
+                "sender": "coordinator",
+                "receiver": "backup",
+                "status": "delegated",
+                "attempt": 1,
+                "payload": {
+                    "task_id": "DEMO-03",
+                    "value": 20
+                }
+            }
+        ]
+    },
+    {
+        "scenario": "SCENARIO 4 - TOTAL RECOVERY FAILURE",
+        "result": {
+            "task_id": "DEMO-04",
+            "status": "failed",
+            "reason": "all recovery paths failed",
+            "primary_attempts": 2,
+            "backup_error": "Simulated backup-agent fault"
+        },
+        "events": [
+            {
+                "event": "delegation",
+                "task_id": "DEMO-04",
+                "from_agent": "coordinator",
+                "to_agent": "primary",
+                "value": 25
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-04",
+                "sender": "coordinator",
+                "receiver": "primary",
+                "status": "delegated",
+                "attempt": 1,
+                "payload": {
+                    "value": 25
+                }
+            },
+            {
+                "event": "primary_failure",
+                "task_id": "DEMO-04",
+                "attempt": 1,
+                "error": "Simulated primary-agent fault on attempt 1"
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-04",
+                "sender": "primary",
+                "receiver": "coordinator",
+                "status": "failed",
+                "attempt": 1,
+                "payload": {
+                    "error": "Simulated primary-agent fault on attempt 1"
+                }
+            },
+            {
+                "event": "retry",
+                "task_id": "DEMO-04",
+                "next_attempt": 2
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-04",
+                "sender": "coordinator",
+                "receiver": "primary",
+                "status": "delegated",
+                "attempt": 2,
+                "payload": {
+                    "value": 25
+                }
+            },
+            {
+                "event": "primary_failure",
+                "task_id": "DEMO-04",
+                "attempt": 2,
+                "error": "Simulated primary-agent fault on attempt 2"
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-04",
+                "sender": "primary",
+                "receiver": "coordinator",
+                "status": "failed",
+                "attempt": 2,
+                "payload": {
+                    "error": "Simulated primary-agent fault on attempt 2"
+                }
+            },
+            {
+                "event": "handoff",
+                "task_id": "DEMO-04",
+                "from_agent": "primary",
+                "to_agent": "backup",
+                "preserved_context": {
+                    "task_id": "DEMO-04",
+                    "value": 25
+                }
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-04",
+                "sender": "coordinator",
+                "receiver": "backup",
+                "status": "delegated",
+                "attempt": 1,
+                "payload": {
+                    "task_id": "DEMO-04",
+                    "value": 25
+                }
+            },
+            {
+                "event": "backup_failure",
+                "task_id": "DEMO-04",
+                "error": "Simulated backup-agent fault"
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-04",
+                "sender": "backup",
+                "receiver": "coordinator",
+                "status": "failed",
+                "attempt": 1,
+                "payload": {
+                    "error": "Simulated backup-agent fault"
+                }
+            },
+            {
+                "event": "final_failure",
+                "task_id": "DEMO-04",
+                "reason": "all recovery paths failed"
+            }
+        ],
+        "messages": [
+            {
+                "task_id": "DEMO-04",
+                "sender": "coordinator",
+                "receiver": "primary",
+                "status": "delegated",
+                "attempt": 1,
+                "payload": {
+                    "value": 25
+                }
+            },
+            {
+                "task_id": "DEMO-04",
+                "sender": "primary",
+                "receiver": "coordinator",
+                "status": "failed",
+                "attempt": 1,
+                "payload": {
+                    "error": "Simulated primary-agent fault on attempt 1"
+                }
+            },
+            {
+                "task_id": "DEMO-04",
+                "sender": "coordinator",
+                "receiver": "primary",
+                "status": "delegated",
+                "attempt": 2,
+                "payload": {
+                    "value": 25
+                }
+            },
+            {
+                "task_id": "DEMO-04",
+                "sender": "primary",
+                "receiver": "coordinator",
+                "status": "failed",
+                "attempt": 2,
+                "payload": {
+                    "error": "Simulated primary-agent fault on attempt 2"
+                }
+            },
+            {
+                "task_id": "DEMO-04",
+                "sender": "coordinator",
+                "receiver": "backup",
+                "status": "delegated",
+                "attempt": 1,
+                "payload": {
+                    "task_id": "DEMO-04",
+                    "value": 25
+                }
+            },
+            {
+                "task_id": "DEMO-04",
+                "sender": "backup",
+                "receiver": "coordinator",
+                "status": "failed",
+                "attempt": 1,
+                "payload": {
+                    "error": "Simulated backup-agent fault"
+                }
+            }
+        ]
+    },
+    {
+        "scenario": "SCENARIO 5 - INVALID BACKUP RESULT",
+        "result": {
+            "task_id": "DEMO-05",
+            "status": "failed",
+            "reason": "result validation failed",
+            "agent": "backup",
+            "result": {
+                "task_id": "DEMO-05",
+                "result": -1,
+                "agent": "backup"
+            },
+            "validation": {
+                "valid": false,
+                "reason": "invalid result"
+            }
+        },
+        "events": [
+            {
+                "event": "delegation",
+                "task_id": "DEMO-05",
+                "from_agent": "coordinator",
+                "to_agent": "primary",
+                "value": 30
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-05",
+                "sender": "coordinator",
+                "receiver": "primary",
+                "status": "delegated",
+                "attempt": 1,
+                "payload": {
+                    "value": 30
+                }
+            },
+            {
+                "event": "primary_failure",
+                "task_id": "DEMO-05",
+                "attempt": 1,
+                "error": "Simulated primary-agent fault on attempt 1"
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-05",
+                "sender": "primary",
+                "receiver": "coordinator",
+                "status": "failed",
+                "attempt": 1,
+                "payload": {
+                    "error": "Simulated primary-agent fault on attempt 1"
+                }
+            },
+            {
+                "event": "retry",
+                "task_id": "DEMO-05",
+                "next_attempt": 2
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-05",
+                "sender": "coordinator",
+                "receiver": "primary",
+                "status": "delegated",
+                "attempt": 2,
+                "payload": {
+                    "value": 30
+                }
+            },
+            {
+                "event": "primary_failure",
+                "task_id": "DEMO-05",
+                "attempt": 2,
+                "error": "Simulated primary-agent fault on attempt 2"
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-05",
+                "sender": "primary",
+                "receiver": "coordinator",
+                "status": "failed",
+                "attempt": 2,
+                "payload": {
+                    "error": "Simulated primary-agent fault on attempt 2"
+                }
+            },
+            {
+                "event": "handoff",
+                "task_id": "DEMO-05",
+                "from_agent": "primary",
+                "to_agent": "backup",
+                "preserved_context": {
+                    "task_id": "DEMO-05",
+                    "value": 30
+                }
+            },
+            {
+                "event": "message",
+                "task_id": "DEMO-05",
+                "sender": "coordinator",
+                "receiver": "backup",
+                "status": "delegated",
+                "attempt": 1,
+                "payload": {
+                    "task_id": "DEMO-05",
+                    "value": 30
+                }
+            },
+            {
+                "event": "backup_success",
+                "task_id": "DEMO-05"
+            },
+            {
+                "event": "validation",
+                "task_id": "DEMO-05",
+                "agent": "backup",
+                "valid": false,
+                "reason": "invalid result"
+            },
+            {
+                "event": "final_failure",
+                "task_id": "DEMO-05",
+                "agent": "backup",
+                "reason": "result validation failed"
+            }
+        ],
+        "messages": [
+            {
+                "task_id": "DEMO-05",
+                "sender": "coordinator",
+                "receiver": "primary",
+                "status": "delegated",
+                "attempt": 1,
+                "payload": {
+                    "value": 30
+                }
+            },
+            {
+                "task_id": "DEMO-05",
+                "sender": "primary",
+                "receiver": "coordinator",
+                "status": "failed",
+                "attempt": 1,
+                "payload": {
+                    "error": "Simulated primary-agent fault on attempt 1"
+                }
+            },
+            {
+                "task_id": "DEMO-05",
+                "sender": "coordinator",
+                "receiver": "primary",
+                "status": "delegated",
+                "attempt": 2,
+                "payload": {
+                    "value": 30
+                }
+            },
+            {
+                "task_id": "DEMO-05",
+                "sender": "primary",
+                "receiver": "coordinator",
+                "status": "failed",
+                "attempt": 2,
+                "payload": {
+                    "error": "Simulated primary-agent fault on attempt 2"
+                }
+            },
+            {
+                "task_id": "DEMO-05",
+                "sender": "coordinator",
+                "receiver": "backup",
+                "status": "delegated",
+                "attempt": 1,
+                "payload": {
+                    "task_id": "DEMO-05",
+                    "value": 30
+                }
+            }
+        ]
+    }
+]
